@@ -1,0 +1,28 @@
+{
+ "id": "awa-vitrine-glass-lens-switch",
+ "title": "awa-vitrine-glass-lens-switch",
+ "author": "ham7a311",
+ "license": "MIT",
+ "listing_url": "https://21st.dev/@ham7a311/components/glass-lens-switch",
+ "copied_from": "awa-vitrine-glass-lens-switch/source",
+ "main": "author/src/registry/buttons/glass-lens-switch/demo.tsx",
+ "import": "import Demo from \"./parts/awa-vitrine-glass-lens-switch/author/src/registry/buttons/glass-lens-switch/demo\";",
+ "credit": "21st.dev: awa-vitrine-glass-lens-switch (awa-vitrine-glass-lens-switch by ham7a311, license MIT)",
+ "files": [
+  "Example.tsx",
+  "author/src/registry/buttons/glass-lens-switch/GlassLensSwitch.tsx",
+  "author/src/registry/buttons/glass-lens-switch/demo.tsx",
+  "author/src/registry/buttons/glass-lens-switch/glass-lens-switch.css",
+  "theme.css"
+ ],
+ "sha": {
+  "Example.tsx": "b1b94edae4ae63b48dd6aba6d88b6f128fe3c6f8",
+  "author/src/registry/buttons/glass-lens-switch/GlassLensSwitch.tsx": "187ee49069260bb9d459453234d01c198991dd3a",
+  "author/src/registry/buttons/glass-lens-switch/demo.tsx": "bc1d5c3c1b80726a535e7824683ab0130c2719f6",
+  "author/src/registry/buttons/glass-lens-switch/glass-lens-switch.css": "cfa2854e6882a212718c42696ea82158ee71cdab",
+  "theme.css": "5dd59e674eb18acb30d14347f71dfbd5538010b7"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-08T01:30:04"
+}

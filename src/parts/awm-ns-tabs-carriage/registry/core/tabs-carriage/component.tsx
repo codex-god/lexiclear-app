@@ -24,6 +24,9 @@ export function CarriageReturn({
   tabs,
   defaultTab,
   className = "",
+  active: activeProp,
+  onActiveChange,
+  label = "Sections",
 }: {
   /** the tabs, in order */
   tabs: CarriageTab[];
@@ -31,11 +34,22 @@ export function CarriageReturn({
   defaultTab?: string;
   /** extra classes merged onto the rendered root element */
   className?: string;
+  /** LexiClear: the selected tab, when the page controls it */
+  active?: string;
+  /** LexiClear: told when a tab is chosen */
+  onActiveChange?: (id: string) => void;
+  /** LexiClear: accessible name of the tab list */
+  label?: string;
 }) {
   const baseId = useId();
-  const [active, setActive] = useState(
+  const [ownActive, setOwnActive] = useState(
     () => defaultTab ?? tabs[0]?.id ?? ""
   );
+  const active = activeProp ?? ownActive;
+  const setActive = (id: string) => {
+    if (activeProp === undefined) setOwnActive(id);
+    onActiveChange?.(id);
+  };
   const listRef = useRef<HTMLDivElement>(null);
   const carriageRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -189,7 +203,7 @@ export function CarriageReturn({
         <div
           ref={listRef}
           role="tablist"
-          aria-label="Sections"
+          aria-label={label}
           className="flex"
           onKeyDown={onKeyDown}
         >

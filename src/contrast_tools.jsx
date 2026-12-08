@@ -1,44 +1,33 @@
 import React, { useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { Part } from './part_slot.jsx';
+import UndoButton from './parts/pk3-kokonut-undo-button/components/kokonutui/undo-button';
 
-const PRACTICE_KEY = 'lexiclear.practiced.v1';
-function savedPairs() {
+export const PRACTICE_KEY = 'lexiclear.practiced.v1';
+export function savedPairs() {
   try {
     const list = JSON.parse(localStorage.getItem(PRACTICE_KEY) || '[]');
     return Array.isArray(list) ? list : [];
   } catch { return []; }
 }
+// Adds one pair to the practised list on this device. Returns false when the browser would not store it.
+export function storePractised(key) {
+  const updated = [...new Set([...savedPairs(), key])];
+  try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(updated)); return { list: updated, saved: true }; }
+  catch { return { list: updated, saved: false }; }
+}
 
-export function PracticeCheck({ pairs, UndoButton }) {
-  const [chosen, setChosen] = useState('');
-  const [pending, setPending] = useState('');
-  const pendingRef = useRef('');
-  const [marked, setMarked] = useState(savedPairs);
+// Marks the pair on the card as practised. The mark waits a few seconds with an undo before it is written.
+export function PracticeCheck({ pairKey, done, onCommit }) {
+  const pending = useRef('');
   const [notice, setNotice] = useState('');
-  const keys = pairs.map(({ word, neighbor }) => `${word} / ${neighbor}`);
-  const current = pending || (keys.includes(chosen) ? chosen : keys[0]);
-  if (!current) return null;
-  function commit() {
-    const pair = pendingRef.current;
-    if (!pair) return;
-    const updated = [...new Set([...savedPairs(), ...marked, pair])];
-    pendingRef.current = '';
-    setMarked(updated);
-    setPending('');
-    try {
-      localStorage.setItem(PRACTICE_KEY, JSON.stringify(updated));
-      setNotice(`Saved ${pair} as practiced on this device.`);
-    } catch { setNotice(`Marked ${pair} as practiced for this visit only.`); }
-  }
+  if (!pairKey) return null;
   return <Part id="pk3-kokonut-undo-button" role="control" className="practice-check">
-    <h3>Check off a practiced pair</h3>
-    <label>Word pair <select value={current} disabled={!!pending} onChange={e => { setChosen(e.target.value); setNotice(''); }}>
-      {Array.from(new Set([current, ...keys])).map(key => <option key={key}>{key}</option>)}
-    </select></label>
-    {!marked.includes(current) || pending ? <UndoButton key={current} className="practice-mark" label={`Mark ${current} practiced`} doneLabel={`${current} practiced`} icon={Check}
-      onAction={() => { pendingRef.current = current; setPending(current); setNotice(''); }} onCommit={commit}
-      onUndo={() => { pendingRef.current = ''; setPending(''); setNotice(`Practice mark undone for ${current}.`); }} /> : <span>{current} is already practiced.</span>}
-    <p aria-live="polite">{notice}</p>
+    {done ? <span className="practice-done"><Check aria-hidden="true" size={15} strokeWidth={2.4} />Practiced</span>
+      : <UndoButton key={pairKey} className="practice-mark" label="Mark practiced" doneLabel="Practiced" icon={Check}
+        onAction={() => { pending.current = pairKey; setNotice(''); }}
+        onCommit={() => { const key = pending.current; pending.current = ''; if (key) setNotice(onCommit(key) ? `Saved ${key} as practiced on this device.` : `Marked ${key} as practiced for this visit only.`); }}
+        onUndo={() => { pending.current = ''; setNotice(`Practice mark undone for ${pairKey}.`); }} />}
+    <span className="sr-only" aria-live="polite">{notice}</span>
   </Part>;
 }

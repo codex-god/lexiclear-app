@@ -3,57 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LexiClear | Catch lookalike words</title>
+  <title>LexiClear | Lookalike words, caught before reading</title>
+  <meta name="description" content="LexiClear marks the words in a real school passage that a dyslexic reader may mistake for a lookalike that sounds different, and shows the letters and sounds that change.">
+  <link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app.bundle.css">
   <link rel="stylesheet" href="lexiclear.css">
   <script src="antilag.js" defer></script>
   <script src="relay.js" defer></script>
   <script src="app.bundle.js" defer></script>
-  <style>
-    #app > .method, #app > footer { display: none; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr); --result-space: 23rem; }
-    #app { display: contents; }
-    #app:empty::before { content: ''; display: block; order: 1; block-size: var(--result-space); }
-    #app:empty ~ footer { visibility: hidden; }
-    #result { order: 1; min-block-size: var(--result-space); box-sizing: border-box; }
-    #result .passage-copy { max-block-size: 13rem; overflow: auto; }
-    main > .method { order: 2; }
-    #app > .assignment-form { order: 3; }
-    #app > .workspace { order: 4; min-inline-size: 0; }
-    #app > .contrast-explorer { contain: layout; }
-    main > footer { order: 5; }
-    [data-part="awm-ns-auxin-canal"] svg g { transition-property: opacity, transform !important; }
-    @media (max-width: 620px) { main { --result-space: 25rem; } }
-  </style>
 </head>
 <body>
-  <main>
-    <header class="masthead">
-      <h1>Catch lookalike words</h1>
-      <p>We find words that look alike but sound different, so you can practice them before reading.</p>
-      <button type="button" class="primary-start" onclick="document.getElementById('input')?.focus()">Use your own passage</button>
-    </header>
-    <div id="app"></div>
-    <section class="method" aria-labelledby="method-title">
-      <h2 id="method-title">How we find lookalikes</h2>
-      <p>We send up to 45 individual passage words to the <a href="https://www.datamuse.com/api/">Datamuse API</a> for spelling neighbors and word frequencies. The API also returns pronunciations in <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> notation. We use Damerau-Levenshtein spelling edits, including adjacent swaps, to find close spellings. We compare sounds without stress marks and rank pairs higher when their sounds differ more or the lookalike is more common. We fall back to included dictionary entries. The ranking guides practice, not reading assessment. When you request a drill, we send only the chosen pair and grade to <a href="https://www.anthropic.com/claude">Claude</a> for practice sentences. We save practice marks and timed reading logs on this device.</p>
-    </section>
-    <footer aria-labelledby="credits-title">
-      <h2 id="credits-title">Credits</h2>
-      <ul>
-        <li>21st.dev: an3-status-button</li>
-        <li>21st.dev: awm-ns-auxin-canal</li>
-        <li>21st.dev: awm-ns-cambium-lay</li>
-        <li>21st.dev: awm-ns-flamegraph-ascii-frames</li>
-        <li>21st.dev: awm-ns-tabs-carriage</li>
-        <li>21st.dev: awm-ns-tree-root-trace</li>
-        <li>21st.dev: detent-dial</li>
-        <li>21st.dev: morph-popover</li>
-        <li>21st.dev: pk3-kokonut-hold-button</li>
-        <li>21st.dev: pk3-kokonut-undo-button</li>
-        <li>21st.dev: status-island</li>
-      </ul>
-    </footer>
-  </main>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="LexiClear home">
+      <svg class="brand__mark" viewBox="0 0 28 32" width="24" height="28" aria-hidden="true">
+        <rect x="1" y="1" width="26" height="26" rx="4" fill="#18191d"/>
+        <rect x="1" y="13.5" width="26" height="1" fill="#000" opacity=".55"/>
+        <text x="14" y="21" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="500" fill="#fffdf8">a</text>
+        <path d="M4 30.2c5-1.4 13.5-1.6 20 .2" fill="none" stroke="#c93b28" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__name">LexiClear</span>
+    </a>
+    <div class="topbar__title">
+      <h1>Lookalike words, caught before reading</h1>
+      <p class="lede">A reading tool that finds the words a dyslexic reader may mistake for a lookalike that sounds different.</p>
+    </div>
+    <div class="topbar__end">
+      <div id="status-slot" class="status-slot"></div>
+      <button type="button" class="btn btn--ink" onclick="window.dispatchEvent(new Event('lexiclear:paste'))">Paste a passage</button>
+    </div>
+  </header>
+
+  <main id="app" data-live></main>
+
+  <section class="method" aria-labelledby="method-title">
+    <div class="method__side">
+      <p class="eyebrow">Method</p>
+      <h2 id="method-title">How a lookalike is found</h2>
+    </div>
+    <p class="method__body">We send up to 45 individual passage words to the <a href="https://www.datamuse.com/api/">Datamuse API</a> for spelling neighbors and word frequencies. The API also returns pronunciations in <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> notation. We use Damerau-Levenshtein spelling edits, including adjacent swaps, to find close spellings. We skip lookalikes used less than once per million words, compare sounds without stress marks, and rank pairs higher when their sounds differ more or the lookalike is more common. We fall back to included dictionary entries. The ranking guides practice, not reading assessment. When you request a drill, we send only the chosen pair and grade to <a href="https://www.anthropic.com/claude">Claude</a> for practice sentences. We save practice marks and timed reading logs on this device.</p>
+  </section>
+
+  <section id="evidence" class="evidence" aria-label="Evidence and saved reads"></section>
+
+  <footer class="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Credits</h2>
+    <div class="credits__cols">
+      <div>
+        <h3>Interface parts from 21st.dev, each MIT licensed</h3>
+        <ul>
+          <li>21st.dev: split-flap-text (Split Flap Text by Kokonut UI)</li>
+          <li>21st.dev: an3-gauge-chart (Gauge Chart by sanjaya22780, Animata)</li>
+          <li>21st.dev: mix3-magic-number-ticker (Number Ticker by Magic UI)</li>
+          <li>21st.dev: mix3-motion-sliding-number (Sliding Number by Motion Primitives)</li>
+          <li>21st.dev: awa-vitrine-glass-lens-switch (Glass Lens Switch by Hamza Al-Bulushi, ham7a311, Vitrine)</li>
+          <li>21st.dev: awm-ns-tabs-carriage (Tabs Carriage by nikolas-sapa)</li>
+          <li>21st.dev: awm-ns-tree-root-trace (Tree Root Trace by nikolas-sapa)</li>
+          <li>21st.dev: an3-status-button (Status Button by harimanok_, Animata)</li>
+          <li>21st.dev: detent-dial (Detent Dial by Kokonut UI)</li>
+          <li>21st.dev: pk3-kokonut-hold-button (Hold Button by Kokonut UI)</li>
+          <li>21st.dev: morph-popover (Morph Popover by Kokonut UI)</li>
+          <li>21st.dev: pk3-kokonut-undo-button (Undo Button by Kokonut UI)</li>
+          <li>21st.dev: status-island (Status Island by Kokonut UI)</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fonts and sources</h3>
+        <ul>
+          <li>Newsreader (Production Type), Geist (Vercel) and IBM Plex Mono (IBM), SIL Open Font License 1.1</li>
+          <li>Pencil marks drawn with <a href="https://roughnotation.com">rough-notation</a> by Preet Shihn (MIT), following the Text Highlighter pattern by Magic UI (MIT)</li>
+          <li>Pronunciations and frequencies: <a href="https://www.datamuse.com/api/">Datamuse API</a>; ARPABET notation from the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a></li>
+          <li>Opening passage: <a href="https://en.wikipedia.org/wiki/Photosynthesis">Wikipedia, Photosynthesis</a>, CC BY-SA 4.0</li>
+          <li>Library passages: Charles Darwin and Jane Austen from <a href="https://www.gutenberg.org/">Project Gutenberg</a>; the Declaration of Independence from the <a href="https://www.archives.gov/founding-docs/declaration-transcript">National Archives</a></li>
+          <li>Practice drills are written on request by <a href="https://www.anthropic.com/claude">Claude</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

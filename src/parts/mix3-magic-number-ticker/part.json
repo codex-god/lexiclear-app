@@ -1,0 +1,28 @@
+{
+ "id": "mix3-magic-number-ticker",
+ "title": "Number Ticker",
+ "author": "Magic UI",
+ "license": "MIT",
+ "listing_url": "https://github.com/magicuidesign/magicui/blob/b0b2e4974b1b68cd5278277c6837a27736e20c3a/apps/www/registry/magicui/number-ticker.tsx",
+ "copied_from": "mix3-magic-number-ticker/source",
+ "main": "registry/magicui/number-ticker.tsx",
+ "import": "import { NumberTicker } from \"./parts/mix3-magic-number-ticker/registry/magicui/number-ticker\";",
+ "credit": "21st.dev: mix3-magic-number-ticker (Number Ticker by Magic UI, license MIT)",
+ "files": [
+  "author-global.css",
+  "config/site.ts",
+  "lib/utils.ts",
+  "registry/example/number-ticker-demo.tsx",
+  "registry/magicui/number-ticker.tsx"
+ ],
+ "sha": {
+  "author-global.css": "647ef88129cf62b2dc5427efab4f769bfef0d1d8",
+  "config/site.ts": "3e953178fd47cbd0f3aa9d9c0d76a9c7e71afc9e",
+  "lib/utils.ts": "dda6ed47872d2b71bc1a41e9ffc1585ced0c4841",
+  "registry/example/number-ticker-demo.tsx": "6450f0307fc242fe4cb4c937ed4d4d74549966e0",
+  "registry/magicui/number-ticker.tsx": "b5db8cea7e75e2ec49168da48813e5e9bf16b55c"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-08T01:29:56"
+}

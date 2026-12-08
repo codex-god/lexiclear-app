@@ -1,0 +1,28 @@
+{
+ "id": "an3-gauge-chart",
+ "title": "Gauge Chart",
+ "author": "sanjaya22780",
+ "license": "MIT",
+ "listing_url": "https://github.com/codse/animata/blob/25c27e5a874c60a56dcc1609df3b2c4f5f8456f8/animata/graphs/gauge-chart.tsx",
+ "copied_from": "an3-gauge-chart/source",
+ "main": "animata/graphs/gauge-chart.tsx",
+ "import": "import GaugeChart from \"./parts/an3-gauge-chart/animata/graphs/gauge-chart\";",
+ "credit": "21st.dev: an3-gauge-chart (Gauge Chart by sanjaya22780, license MIT)",
+ "files": [
+  "animata/graphs/gauge-chart.tsx",
+  "animata/text/text-animator-demo.css",
+  "lib/utils.ts",
+  "styles/globals.css",
+  "styles/storybook.css"
+ ],
+ "sha": {
+  "animata/graphs/gauge-chart.tsx": "8f64d8d0052a97ceb1b86df24f636027145e9dca",
+  "animata/text/text-animator-demo.css": "2af31307c88962a73a045096818caad3c7a1fa27",
+  "lib/utils.ts": "97ad7d7db19e96719bc39d982ab5f0ee9d53a51e",
+  "styles/globals.css": "fa31f8de3df585fda24d5ab71b70ea59ad628051",
+  "styles/storybook.css": "c50a0049d8bbd65cc1f7e3021e6cd58fb3c41466"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-08T01:30:02"
+}

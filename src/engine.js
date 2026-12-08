@@ -90,6 +90,10 @@ function spelling(a, b) {
   return null;
 }
 const withoutStress = phones => phones.map(p => p.replace(/[012]/g, ''));
+// A lookalike must be a word a reader meets: Datamuse spelling neighbours rarer than this many uses per million words
+// (often misspellings or archaic forms, such as "waer" for water) are skipped. Entries without a frequency, the
+// included dictionary, are kept.
+export const MIN_NEIGHBOR_FREQUENCY = 1;
 export function changed(a, b) {
   let start = 0, end = 0;
   while (start < Math.min(a.length, b.length) && a[start] === b[start]) start++;
@@ -109,6 +113,7 @@ export function compute(input, lookups = {}) {
     let best;
     for (const [neighbor, entry] of Object.entries(lexicon)) {
       if (!entry.phones?.length) continue;
+      if (entry.frequency != null && entry.frequency < MIN_NEIGHBOR_FREQUENCY) continue;
       const edit = spelling(word, neighbor);
       if (!edit) continue;
       const delta = distance(targetSounds, withoutStress(entry.phones));

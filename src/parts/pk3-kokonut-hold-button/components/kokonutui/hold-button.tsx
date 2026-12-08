@@ -132,6 +132,8 @@ interface HoldButtonProps
    * A short click or an early release never calls it.
    */
   onHoldComplete?: () => void;
+  /** LexiClear: an icon that fits the action, instead of the variant's default */
+  icon?: LucideIcon;
 }
 
 type Phase = "idle" | "holding" | "complete";
@@ -179,6 +181,7 @@ export default function HoldButton({
   onKeyDown,
   onKeyUp,
   onBlur,
+  icon,
   ...props
 }: HoldButtonProps) {
   const [phase, setPhase] = useState<Phase>("idle");
@@ -196,7 +199,7 @@ export default function HoldButton({
   );
 
   const defaults = VARIANT_DEFAULTS[variant ?? "red"];
-  const Icon = defaults.icon;
+  const Icon = icon ?? defaults.icon;
 
   useEffect(() => {
     onHoldCompleteRef.current = onHoldComplete;
