@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LexiClear | Lookalike words, caught before reading</title>
   <meta name="description" content="LexiClear marks the words in a real school passage that a dyslexic reader may mistake for a lookalike that sounds different, and shows the letters and sounds that change.">
-  <link rel="preload" href="fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#140f2e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="app.bundle.css">
   <link rel="stylesheet" href="lexiclear.css">
   <script src="antilag.js" defer></script>
@@ -14,71 +16,128 @@
   <script src="app.bundle.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="LexiClear home">
-      <svg class="brand__mark" viewBox="0 0 28 32" width="24" height="28" aria-hidden="true">
-        <rect x="1" y="1" width="26" height="26" rx="4" fill="#18191d"/>
-        <rect x="1" y="13.5" width="26" height="1" fill="#000" opacity=".55"/>
-        <text x="14" y="21" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="19" font-weight="500" fill="#fffdf8">a</text>
-        <path d="M4 30.2c5-1.4 13.5-1.6 20 .2" fill="none" stroke="#c93b28" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span class="brand__name">LexiClear</span>
-    </a>
-    <div class="topbar__title">
-      <h1>Lookalike words, caught before reading</h1>
-      <p class="lede">A reading tool that finds the words a dyslexic reader may mistake for a lookalike that sounds different.</p>
-    </div>
-    <div class="topbar__end">
-      <div id="status-slot" class="status-slot"></div>
-      <button type="button" class="btn btn--ink" onclick="window.dispatchEvent(new Event('lexiclear:paste'))">Paste a passage</button>
-    </div>
-  </header>
-
-  <main id="app" data-live></main>
-
-  <section class="method" aria-labelledby="method-title">
-    <div class="method__side">
-      <p class="eyebrow">Method</p>
-      <h2 id="method-title">How a lookalike is found</h2>
-    </div>
-    <p class="method__body">We send up to 45 individual passage words to the <a href="https://www.datamuse.com/api/">Datamuse API</a> for spelling neighbors and word frequencies. The API also returns pronunciations in <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> notation. We use Damerau-Levenshtein spelling edits, including adjacent swaps, to find close spellings. We skip lookalikes used less than once per million words, compare sounds without stress marks, and rank pairs higher when their sounds differ more or the lookalike is more common. We fall back to included dictionary entries. The ranking guides practice, not reading assessment. When you request a drill, we send only the chosen pair and grade to <a href="https://www.anthropic.com/claude">Claude</a> for practice sentences. We save practice marks and timed reading logs on this device.</p>
-  </section>
-
-  <section id="evidence" class="evidence" aria-label="Evidence and saved reads"></section>
-
-  <footer class="credits" aria-labelledby="credits-title">
-    <h2 id="credits-title">Credits</h2>
-    <div class="credits__cols">
-      <div>
-        <h3>Interface parts from 21st.dev, each MIT licensed</h3>
-        <ul>
-          <li>21st.dev: split-flap-text (Split Flap Text by Kokonut UI)</li>
-          <li>21st.dev: an3-gauge-chart (Gauge Chart by sanjaya22780, Animata)</li>
-          <li>21st.dev: mix3-magic-number-ticker (Number Ticker by Magic UI)</li>
-          <li>21st.dev: mix3-motion-sliding-number (Sliding Number by Motion Primitives)</li>
-          <li>21st.dev: awa-vitrine-glass-lens-switch (Glass Lens Switch by Hamza Al-Bulushi, ham7a311, Vitrine)</li>
-          <li>21st.dev: awm-ns-tabs-carriage (Tabs Carriage by nikolas-sapa)</li>
-          <li>21st.dev: awm-ns-tree-root-trace (Tree Root Trace by nikolas-sapa)</li>
-          <li>21st.dev: an3-status-button (Status Button by harimanok_, Animata)</li>
-          <li>21st.dev: detent-dial (Detent Dial by Kokonut UI)</li>
-          <li>21st.dev: pk3-kokonut-hold-button (Hold Button by Kokonut UI)</li>
-          <li>21st.dev: morph-popover (Morph Popover by Kokonut UI)</li>
-          <li>21st.dev: pk3-kokonut-undo-button (Undo Button by Kokonut UI)</li>
-          <li>21st.dev: status-island (Status Island by Kokonut UI)</li>
-        </ul>
+  <div class="shell">
+    <header class="top">
+      <div class="top__title">
+        <h1>Lookalike words, caught before reading</h1>
+        <p class="lede">A reading tool that finds the words a dyslexic reader may mistake for a lookalike that sounds different.</p>
       </div>
-      <div>
-        <h3>Fonts and sources</h3>
-        <ul>
-          <li>Newsreader (Production Type), Geist (Vercel) and IBM Plex Mono (IBM), SIL Open Font License 1.1</li>
-          <li>Pencil marks drawn with <a href="https://roughnotation.com">rough-notation</a> by Preet Shihn (MIT), following the Text Highlighter pattern by Magic UI (MIT)</li>
-          <li>Pronunciations and frequencies: <a href="https://www.datamuse.com/api/">Datamuse API</a>; ARPABET notation from the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a></li>
-          <li>Opening passage: <a href="https://en.wikipedia.org/wiki/Photosynthesis">Wikipedia, Photosynthesis</a>, CC BY-SA 4.0</li>
-          <li>Library passages: Charles Darwin and Jane Austen from <a href="https://www.gutenberg.org/">Project Gutenberg</a>; the Declaration of Independence from the <a href="https://www.archives.gov/founding-docs/declaration-transcript">National Archives</a></li>
-          <li>Practice drills are written on request by <a href="https://www.anthropic.com/claude">Claude</a></li>
-        </ul>
+      <div class="top__end">
+        <div id="status-slot" class="status-slot"></div>
       </div>
+    </header>
+
+    <aside class="side" id="side" aria-label="LexiClear">
+     <div class="side__inner">
+      <div class="side__top">
+        <a class="brand" href="./" aria-label="LexiClear home">
+          <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+            <defs>
+              <linearGradient id="lc-tile" x1="4" y1="2" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ff6a3d"/>
+                <stop offset=".5" stop-color="#b44dff"/>
+                <stop offset="1" stop-color="#3b6cff"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="11" fill="url(#lc-tile)"/>
+            <rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="none" stroke="#fff" stroke-opacity=".22"/>
+            <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+              <path d="M10.5 9v19.5"/>
+              <circle cx="15.25" cy="23.75" r="4.75"/>
+              <circle cx="24.75" cy="23.75" r="4.75"/>
+              <path d="M29.5 9v19.5"/>
+            </g>
+          </svg>
+          <span class="brand__name">LexiClear</span>
+        </a>
+        <button type="button" class="btn btn--primary side__paste" onclick="window.dispatchEvent(new Event('lexiclear:paste'))"><svg class="i i-clipboard-paste" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14h8"/><path d="M16 4h2a2 2 0 0 1 2 2v2.37"/><path d="m17 17 3-3-3-3"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg><span class="side__paste-label">Paste a passage</span></button>
+        <button class="side__menu" type="button" aria-expanded="false" aria-controls="side-panel" aria-label="Open the menu"><svg class="i i-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+      </div>
+      <div class="side__panel" id="side-panel">
+        <nav class="nav" aria-label="Sections">
+          <p class="side__label">Workspace</p>
+          <div class="nav__list">
+            <span class="nav__glow" aria-hidden="true"></span>
+            <a class="nav__item" href="#reader" data-nav="reader"><svg class="i i-book-open-text" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/></svg><span>Reader</span></a>
+            <a class="nav__item" href="#ranked" data-nav="ranked"><svg class="i i-list-ordered" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg><span>Lookalikes</span></a>
+            <a class="nav__item" href="#compare" data-nav="compare"><svg class="i i-git-compare-arrows" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/></svg><span>Compare</span></a>
+            <a class="nav__item" href="#practice" data-nav="practice"><svg class="i i-target" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Practice</span></a>
+            <a class="nav__item" href="#timed" data-nav="timed"><svg class="i i-timer" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg><span>Timed reads</span></a>
+            <a class="nav__item" href="#evidence" data-nav="evidence"><svg class="i i-list-tree" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="M3 10a2 2 0 0 0 2 2h3"/><path d="M3 5v12a2 2 0 0 0 2 2h3"/></svg><span>Evidence</span></a>
+            <a class="nav__item" href="#method" data-nav="method"><svg class="i i-flask-conical" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg><span>Method</span></a>
+            <a class="nav__item" href="#credits" data-nav="credits"><svg class="i i-award" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg><span>Credits</span></a>
+          </div>
+        </nav>
+        <div class="side__source" id="source-slot"></div>
+        <p class="side__foot"><svg class="i i-shield-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Practice marks and timed reads stay in this browser.</span></p>
+      </div>
+     </div>
+    </aside>
+
+    <div class="page">
+      <main id="app" data-live></main>
+
+      <section id="method" class="method" aria-labelledby="method-title">
+        <div class="method__head">
+          <span class="tile tile--brand"><svg class="i i-flask-conical" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg></span>
+          <div>
+            <p class="kicker">Method</p>
+            <h2 id="method-title">How a lookalike is found</h2>
+          </div>
+        </div>
+        <p class="method__body">We send up to 45 individual passage words to the <a href="https://www.datamuse.com/api/">Datamuse API</a> for spelling neighbors and word frequencies. The API also returns pronunciations in <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> notation. We use Damerau-Levenshtein spelling edits, including adjacent swaps, to find close spellings. We skip lookalikes used less than once per million words, compare sounds without stress marks, and rank pairs higher when their sounds differ more or the lookalike is more common. We fall back to included dictionary entries. The ranking guides practice, not reading assessment. When you request a drill, we send only the chosen pair and grade to <a href="https://www.anthropic.com/claude">Claude</a> for practice sentences. We save practice marks and timed reading logs on this device.</p>
+        <ol class="steps" aria-label="The steps, in order">
+          <li class="step"><span class="step__icon"><svg class="i i-search-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><b>Look up</b><span>Up to 45 passage words are looked up with the Datamuse API.</span></li>
+          <li class="step"><span class="step__icon step__icon--letters"><svg class="i i-spell-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 15-5.5 5.5L12 18"/><path d="m4 16 6-12 5.115 10.23"/><path d="M6 12h8"/></svg></span><b>Match spellings</b><span>Damerau-Levenshtein edits, adjacent swaps included, find close spellings.</span></li>
+          <li class="step"><span class="step__icon step__icon--sounds"><svg class="i i-ear" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg></span><b>Compare sounds</b><span>ARPABET sounds are compared without stress marks.</span></li>
+          <li class="step"><span class="step__icon"><svg class="i i-list-ordered" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h10"/><path d="M11 12h10"/><path d="M11 19h10"/><path d="M4 4h1v5"/><path d="M4 9h2"/><path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02"/></svg></span><b>Rank pairs</b><span>A bigger sound gap or a more common lookalike ranks higher.</span></li>
+        </ol>
+      </section>
+
+      <section id="evidence" class="evidence" aria-label="Evidence and saved reads"></section>
+
+      <footer id="credits" class="credits" aria-labelledby="credits-title">
+        <div class="credits__head">
+          <span class="tile tile--amber"><svg class="i i-award" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span>
+          <h2 id="credits-title">Credits</h2>
+        </div>
+        <div class="credits__cols">
+          <div>
+            <h3><svg class="i i-component" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.536 11.293a1 1 0 0 0 0 1.414l2.376 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/><path d="M2.297 11.293a1 1 0 0 0 0 1.414l2.377 2.377a1 1 0 0 0 1.414 0l2.377-2.377a1 1 0 0 0 0-1.414L6.088 8.916a1 1 0 0 0-1.414 0z"/><path d="M8.916 17.912a1 1 0 0 0 0 1.415l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.415l-2.377-2.376a1 1 0 0 0-1.414 0z"/><path d="M8.916 4.674a1 1 0 0 0 0 1.414l2.377 2.376a1 1 0 0 0 1.414 0l2.377-2.376a1 1 0 0 0 0-1.414l-2.377-2.377a1 1 0 0 0-1.414 0z"/></svg>Interface parts from 21st.dev, each MIT licensed</h3>
+            <ul>
+              <li>21st.dev: split-flap-text (Split Flap Text by Kokonut UI)</li>
+              <li>21st.dev: an3-gauge-chart (Gauge Chart by sanjaya22780, Animata)</li>
+              <li>21st.dev: mix3-magic-number-ticker (Number Ticker by Magic UI)</li>
+              <li>21st.dev: mix3-motion-sliding-number (Sliding Number by Motion Primitives)</li>
+              <li>21st.dev: awa-vitrine-glass-lens-switch (Glass Lens Switch by Hamza Al-Bulushi, ham7a311, Vitrine)</li>
+              <li>21st.dev: awm-ns-tabs-carriage (Tabs Carriage by nikolas-sapa)</li>
+              <li>21st.dev: awm-ns-tree-root-trace (Tree Root Trace by nikolas-sapa)</li>
+              <li>21st.dev: an3-status-button (Status Button by harimanok_, Animata)</li>
+              <li>21st.dev: detent-dial (Detent Dial by Kokonut UI)</li>
+              <li>21st.dev: pk3-kokonut-hold-button (Hold Button by Kokonut UI)</li>
+              <li>21st.dev: morph-popover (Morph Popover by Kokonut UI)</li>
+              <li>21st.dev: pk3-kokonut-undo-button (Undo Button by Kokonut UI)</li>
+              <li>21st.dev: status-island (Status Island by Kokonut UI)</li>
+            </ul>
+          </div>
+          <div>
+            <h3><svg class="i i-type" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"/><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"/><path d="M9 20h6"/></svg>Type and icons</h3>
+            <ul>
+              <li>Inter (The Inter Project Authors) and Space Grotesk (The Space Grotesk Project Authors), SIL Open Font License 1.1</li>
+              <li>Icons from <a href="https://lucide.dev">Lucide</a> (ISC License)</li>
+              <li>Animation library: <a href="https://motion.dev">Motion</a> (MIT)</li>
+            </ul>
+            <h3><svg class="i i-database" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Data and sources</h3>
+            <ul>
+              <li>Pronunciations and frequencies: <a href="https://www.datamuse.com/api/">Datamuse API</a>; ARPABET notation from the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a></li>
+              <li>Opening passage: <a href="https://en.wikipedia.org/wiki/Photosynthesis">Wikipedia, Photosynthesis</a>, CC BY-SA 4.0</li>
+              <li>Library passages: Charles Darwin and Jane Austen from <a href="https://www.gutenberg.org/">Project Gutenberg</a>; the Declaration of Independence from the <a href="https://www.archives.gov/founding-docs/declaration-transcript">National Archives</a></li>
+              <li>Practice drills are written on request by <a href="https://www.anthropic.com/claude">Claude</a></li>
+            </ul>
+          </div>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
 </body>
 </html>

@@ -5,6 +5,7 @@ import {
   motion,
   useSpring,
   useTransform,
+  useReducedMotion,
   motionValue,
 } from 'motion/react';
 import useMeasure from 'react-use-measure';
@@ -21,9 +22,12 @@ function Digit({ value, place }: { value: number; place: number }) {
   const initial = motionValue(valueRoundedToPlace);
   const animatedValue = useSpring(initial, TRANSITION);
 
+  // LexiClear: with reduced motion the digit is set, not rolled
+  const reduce = useReducedMotion();
   useEffect(() => {
-    animatedValue.set(valueRoundedToPlace);
-  }, [animatedValue, valueRoundedToPlace]);
+    if (reduce) animatedValue.jump(valueRoundedToPlace);
+    else animatedValue.set(valueRoundedToPlace);
+  }, [animatedValue, valueRoundedToPlace, reduce]);
 
   return (
     <div className='relative inline-block w-[1ch] overflow-x-visible overflow-y-clip leading-none tabular-nums'>

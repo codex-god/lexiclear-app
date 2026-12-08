@@ -1,4 +1,5 @@
 import { CheckCircle2, CircleDashed } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '../../lib/utils';
 
@@ -9,9 +10,11 @@ type Props = {
   disabled?: boolean;
   label?: string;
   onClick?: () => void;
+  /** LexiClear: an icon shown before the label when the button is idle */
+  icon?: ReactNode;
 };
 
-export default function StatusButton({ type = 'button', busy = false, checked = false, disabled = false, label = 'Analyze competition', onClick }: Props) {
+export default function StatusButton({ type = 'button', busy = false, checked = false, disabled = false, label = 'Analyze competition', onClick, icon }: Props) {
   const reduceMotion = useReducedMotion();
   const status = busy ? 'Checking words' : label;
   return (
@@ -24,7 +27,7 @@ export default function StatusButton({ type = 'button', busy = false, checked = 
           exit={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
           transition={{ duration: reduceMotion ? 0 : 0.12 }}
           className={cn('flex items-center justify-center gap-2')}>
-          {busy ? <CircleDashed aria-hidden className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : checked ? <CheckCircle2 aria-hidden className="h-4 w-4" /> : null}
+          {busy ? <CircleDashed aria-hidden className="h-4 w-4 animate-spin motion-reduce:animate-none" /> : checked ? <CheckCircle2 aria-hidden className="h-4 w-4" /> : icon ?? null}
           {status}
         </motion.span>
       </AnimatePresence>

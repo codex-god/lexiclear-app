@@ -6,3 +6,8 @@ IBM Plex Mono         Copyright 2017 IBM Corp.
 Instrument Serif      Copyright 2022 The Instrument Serif Project Authors (Instrument)
 
 The woff2 files were converted from the TrueType files without changes to the outlines.
+
+Added 8 Dec 2026 for the app shell (the fonts above are kept but no longer loaded by the page):
+Inter                 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter), inter-OFL.txt
+Space Grotesk         Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk), space-grotesk-OFL.txt
+Both are the variable latin subsets, used without changes.
