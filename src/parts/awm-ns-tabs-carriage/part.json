@@ -1,0 +1,24 @@
+{
+ "id": "awm-ns-tabs-carriage",
+ "title": "awm-ns-tabs-carriage",
+ "author": "nikolas-sapa",
+ "license": "MIT (source repository)",
+ "listing_url": "https://21st.dev/@nikolas-sapa/components/tabs-carriage",
+ "copied_from": "awm-ns-tabs-carriage/source",
+ "main": "registry/core/tabs-carriage/component.tsx",
+ "import": "import { CarriageReturn } from \"./parts/awm-ns-tabs-carriage/registry/core/tabs-carriage/component\";",
+ "credit": "21st.dev: awm-ns-tabs-carriage (awm-ns-tabs-carriage by nikolas-sapa, license MIT (source repository))",
+ "files": [
+  "globals.css",
+  "registry/core/tabs-carriage/component.tsx",
+  "registry/core/tabs-carriage/demo.tsx"
+ ],
+ "sha": {
+  "globals.css": "c917e129ee69299e3f7904c0540741889eb2c152",
+  "registry/core/tabs-carriage/component.tsx": "d0ba0bf5614b525197f82b15c97df036e19fb20b",
+  "registry/core/tabs-carriage/demo.tsx": "b21fb597ea0671648c67250fcc81014e71fc6356"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-07T23:05:20"
+}

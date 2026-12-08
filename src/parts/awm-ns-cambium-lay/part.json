@@ -1,0 +1,24 @@
+{
+ "id": "awm-ns-cambium-lay",
+ "title": "awm-ns-cambium-lay",
+ "author": "nikolas-sapa",
+ "license": "MIT (source repository)",
+ "listing_url": "https://21st.dev/@nikolas-sapa/components/cambium-lay",
+ "copied_from": "awm-ns-cambium-lay/source",
+ "main": "registry/core/cambium-lay/component.tsx",
+ "import": "import { CambiumLay } from \"./parts/awm-ns-cambium-lay/registry/core/cambium-lay/component\";",
+ "credit": "21st.dev: awm-ns-cambium-lay (awm-ns-cambium-lay by nikolas-sapa, license MIT (source repository))",
+ "files": [
+  "globals.css",
+  "registry/core/cambium-lay/component.tsx",
+  "registry/core/cambium-lay/demo.tsx"
+ ],
+ "sha": {
+  "globals.css": "c917e129ee69299e3f7904c0540741889eb2c152",
+  "registry/core/cambium-lay/component.tsx": "67ffde5ffd44e17bc89790e5dd174a8afe85f5d5",
+  "registry/core/cambium-lay/demo.tsx": "c08c79a0cad2d3d4e5a4c87e41b526f0c5a74e11"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-07T23:05:20"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "awm-ns-tree-root-trace",
+ "title": "awm-ns-tree-root-trace",
+ "author": "nikolas-sapa",
+ "license": "MIT (source repository)",
+ "listing_url": "https://21st.dev/@nikolas-sapa/components/tree-root-trace",
+ "copied_from": "awm-ns-tree-root-trace/source",
+ "main": "registry/core/tree-root-trace/component.tsx",
+ "import": "import { TaprootTrace } from \"./parts/awm-ns-tree-root-trace/registry/core/tree-root-trace/component\";",
+ "credit": "21st.dev: awm-ns-tree-root-trace (awm-ns-tree-root-trace by nikolas-sapa, license MIT (source repository))",
+ "files": [
+  "globals.css",
+  "registry/core/tree-root-trace/component.tsx",
+  "registry/core/tree-root-trace/demo.tsx"
+ ],
+ "sha": {
+  "globals.css": "c917e129ee69299e3f7904c0540741889eb2c152",
+  "registry/core/tree-root-trace/component.tsx": "356ed641ffbef9b19fd00aae70b5d8d5c0d6ac8d",
+  "registry/core/tree-root-trace/demo.tsx": "329f34671f3db4bec65ebcef9782e4ab456f310d"
+ },
+ "missing_packages": [],
+ "unresolved": [],
+ "at": "2026-12-07T23:05:20"
+}

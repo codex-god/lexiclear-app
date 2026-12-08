@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Natural selection",
+    "source": "Charles Darwin, On the Origin of Species, chapter IV (1859)",
+    "url": "https://www.gutenberg.org/ebooks/1228",
+    "text": "It may be said that natural selection is daily and hourly scrutinising, throughout the world, every variation, even the slightest; rejecting that which is bad, preserving and adding up all that is good; silently and insensibly working, whenever and wherever opportunity offers, at the improvement of each organic being in relation to its organic and inorganic conditions of life."
+  },
+  {
+    "id": 2,
+    "title": "Declaration of Independence",
+    "source": "Continental Congress, Declaration of Independence (1776)",
+    "url": "https://www.archives.gov/founding-docs/declaration-transcript",
+    "text": "We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness."
+  },
+  {
+    "id": 3,
+    "title": "Pride and Prejudice",
+    "source": "Jane Austen, Pride and Prejudice, chapter I (1813)",
+    "url": "https://www.gutenberg.org/ebooks/1342",
+    "text": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters."
+  }
+]

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LexiClear | Catch lookalike words</title>
+  <link rel="stylesheet" href="app.bundle.css">
+  <link rel="stylesheet" href="lexiclear.css">
+  <script src="antilag.js" defer></script>
+  <script src="relay.js" defer></script>
+  <script src="app.bundle.js" defer></script>
+  <style>
+    #app > .method, #app > footer { display: none; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr); --result-space: 23rem; }
+    #app { display: contents; }
+    #app:empty::before { content: ''; display: block; order: 1; block-size: var(--result-space); }
+    #app:empty ~ footer { visibility: hidden; }
+    #result { order: 1; min-block-size: var(--result-space); box-sizing: border-box; }
+    #result .passage-copy { max-block-size: 13rem; overflow: auto; }
+    main > .method { order: 2; }
+    #app > .assignment-form { order: 3; }
+    #app > .workspace { order: 4; min-inline-size: 0; }
+    #app > .contrast-explorer { contain: layout; }
+    main > footer { order: 5; }
+    [data-part="awm-ns-auxin-canal"] svg g { transition-property: opacity, transform !important; }
+    @media (max-width: 620px) { main { --result-space: 25rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <h1>Catch lookalike words</h1>
+      <p>We find words that look alike but sound different, so you can practice them before reading.</p>
+      <button type="button" class="primary-start" onclick="document.getElementById('input')?.focus()">Use your own passage</button>
+    </header>
+    <div id="app"></div>
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How we find lookalikes</h2>
+      <p>We send up to 45 individual passage words to the <a href="https://www.datamuse.com/api/">Datamuse API</a> for spelling neighbors and word frequencies. The API also returns pronunciations in <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> notation. We use Damerau-Levenshtein spelling edits, including adjacent swaps, to find close spellings. We compare sounds without stress marks and rank pairs higher when their sounds differ more or the lookalike is more common. We fall back to included dictionary entries. The ranking guides practice, not reading assessment. When you request a drill, we send only the chosen pair and grade to <a href="https://www.anthropic.com/claude">Claude</a> for practice sentences. We save practice marks and timed reading logs on this device.</p>
+    </section>
+    <footer aria-labelledby="credits-title">
+      <h2 id="credits-title">Credits</h2>
+      <ul>
+        <li>21st.dev: an3-status-button</li>
+        <li>21st.dev: awm-ns-auxin-canal</li>
+        <li>21st.dev: awm-ns-cambium-lay</li>
+        <li>21st.dev: awm-ns-flamegraph-ascii-frames</li>
+        <li>21st.dev: awm-ns-tabs-carriage</li>
+        <li>21st.dev: awm-ns-tree-root-trace</li>
+        <li>21st.dev: detent-dial</li>
+        <li>21st.dev: morph-popover</li>
+        <li>21st.dev: pk3-kokonut-hold-button</li>
+        <li>21st.dev: pk3-kokonut-undo-button</li>
+        <li>21st.dev: status-island</li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
